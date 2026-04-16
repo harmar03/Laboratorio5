@@ -1,8 +1,8 @@
-const form = document.getElementById('task-form');
-const input = document.getElementById('task-input');
-const errorMsg = document.getElementById('error-msg');
-const taskList = document.getElementById('task-list');
-const pendingCount = document.getElementById('pending-count');
+const form = document.querySelector('#task-form');
+const input = document.querySelector('#task-input');
+const errorMsg = document.querySelector('#error-msg');
+const taskList = document.querySelector('#task-list');
+const pendingCount = document.querySelector('#pending-count');
 
 function showError(msg) {
   errorMsg.textContent = msg;
@@ -60,7 +60,7 @@ form.addEventListener('submit', (event) => {
   }
 
   clearError();
-  taskList.appendChild(createTaskItem(text));
+  taskList.append(createTaskItem(text));
   updatePendingCount();
   input.value = '';
   input.focus();
